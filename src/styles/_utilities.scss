@@ -1,0 +1,153 @@
+@use "sass:map";
+
+@use "./base" as *;
+@use "./variables" as *;
+
+$margin-property: m;
+$padding-property: p;
+
+//properties
+$properties: (
+  $margin-property: margin,
+  $padding-property: padding
+);
+
+//sides
+$sides: (
+  t: top,
+  b: bottom,
+  s: left,
+  e: right,
+  x: x,
+  y: y,
+  "": all
+);
+
+//spacings
+$spacings: (
+  none: $spacing-none,
+  2xs: $spacing-2xs,
+  xs: $spacing-xs,
+  sm: $spacing-sm,
+  md: $spacing-md,
+  lg: $spacing-lg,
+  xl: $spacing-xl,
+  2xl: $spacing-2xl,
+  3xl: $spacing-3xl
+);
+
+//size-references
+$size-references: (
+  h: height,
+  w: width
+);
+
+//size-dimensions
+$size-dimensions: (
+  auto: auto,
+  25: 25%,
+  50: 50%,
+  75: 75%,
+  100: 100%
+);
+
+//gaps
+$gaps: gap, row-gap, column-gap;
+
+//styles
+.#{$class} {
+  //margin and padding
+  @each $property, $property-name in $properties {
+    @each $side, $side-name in $sides {
+      @each $spacing-name, $spacing-value in $spacings {
+        .#{$prefix}#{$property}#{$side}-#{$spacing-name} {
+          @if $side-name != x {
+            @if $side-name != y {
+              @if $side-name != all {
+                #{$property-name}-#{$side-name}: $spacing-value !important;
+              }
+            }
+          }
+
+          @if $side-name == x {
+            #{$property-name}-left: $spacing-value !important;
+            #{$property-name}-right: $spacing-value !important;
+          }
+
+          @if $side-name == y {
+            #{$property-name}-top: $spacing-value !important;
+            #{$property-name}-bottom: $spacing-value !important;
+          }
+
+          @if $side-name == all {
+            #{$property-name}-left: $spacing-value !important;
+            #{$property-name}-right: $spacing-value !important;
+            #{$property-name}-top: $spacing-value !important;
+            #{$property-name}-bottom: $spacing-value !important;
+          }
+        }
+      }
+    }
+  }
+
+  $margin-property-name: map.get($properties, $margin-property);
+
+  //negative margin
+  @each $side, $side-name in $sides {
+    @each $spacing-name, $spacing-value in $spacings {
+      @if $spacing-name != none {
+        .#{$prefix}#{$margin-property}#{$side}-#{$spacing-name}-n {
+          @if $side-name != x {
+            @if $side-name != y {
+              @if $side-name != all {
+                #{$margin-property-name}-#{$side-name}: -$spacing-value !important;
+              }
+            }
+          }
+
+          @if $side-name == x {
+            #{$margin-property-name}-left: -$spacing-value !important;
+            #{$margin-property-name}-right: -$spacing-value !important;
+          }
+
+          @if $side-name == y {
+            #{$margin-property-name}-top: -$spacing-value !important;
+            #{$margin-property-name}-bottom: -$spacing-value !important;
+          }
+
+          @if $side-name == all {
+            #{$margin-property-name}-left: -$spacing-value !important;
+            #{$margin-property-name}-right: -$spacing-value !important;
+            #{$margin-property-name}-top: -$spacing-value !important;
+            #{$margin-property-name}-bottom: -$spacing-value !important;
+          }
+        }
+      }
+    }
+  }
+
+  .#{$prefix}mx-auto {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  //height and width
+  @each $size-reference, $size-reference-name in $size-references {
+    @each $size-dimension, $size-dimension-value in $size-dimensions {
+      .#{$prefix}#{$size-reference}-#{$size-dimension} {
+        #{$size-reference-name}: $size-dimension-value !important;
+      }
+    }
+  }
+
+  //gap
+  @each $gap-name in $gaps {
+    @each $spacing-name, $spacing-value in $spacings {
+      @if $spacing-name != none {
+        .#{$prefix}#{$gap-name}-#{$spacing-name} {
+          #{$gap-name}: $spacing-value !important;
+        }
+      }
+    }
+  }
+}

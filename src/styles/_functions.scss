@@ -1,0 +1,12 @@
+@use "sass:math";
+@use "sass:string";
+
+@use "./base" as *;
+
+@function get-color-definition($color, $opacity: 100) {
+  @return rgba($color, math.div($opacity, 100));
+}
+
+@function get-value($variableName) {
+  @return var(--#{$prefix}#{string.unquote($variableName)});
+}

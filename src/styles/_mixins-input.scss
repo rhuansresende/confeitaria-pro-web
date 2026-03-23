@@ -1,0 +1,103 @@
+@mixin input($prefix) {
+  @include input-container($prefix);
+  @include input-states($prefix);
+  @include input-field($prefix);
+}
+
+@mixin input-container($prefix) {
+  .#{$prefix}__container {
+    width: 100%;
+    height: 2.375rem;
+    border-radius: $br-2xs;
+    padding: $spacing-sm;
+    border: $bw-sm $bs-solid $border-neutral-primary;
+    background-color: $bg-component-able;
+
+    &--disabled {
+      pointer-events: none;
+      background-color: $bg-component-disabled;
+      border-color: $border-neutral-secondary;
+      color: $text-neutral-tertiary-disabled;
+
+      .#{$prefix}__container__icon,
+      .#{$prefix}__container__icon-left,
+      .#{$prefix}__container__icon-right {
+        color: $text-neutral-tertiary-disabled;
+      }
+    }
+
+    &__icon,
+    &__icon-left,
+    &__icon-right {
+      color: $text-neutral-tertiary;
+    }
+
+    &__input {
+      width: 100%;
+      height: 2.375rem;
+      padding: none;
+      border: none;
+      background-color: transparent;
+      border-color: transparent;
+      font-family: inherit;
+
+      &--disabled {
+        pointer-events: none;
+        background-color: $bg-component-disabled;
+        border-color: $border-neutral-secondary;
+      }
+    }
+  }
+}
+
+@mixin input-states($prefix) {
+  .#{$prefix}__container {
+    @include transition;
+
+    &:hover:not(&--error):not(&--disabled):not(:focus-within) {
+      outline: $bw-xl solid $bg-incolor-low;
+      border-color: $border-neutral-hover;
+    }
+
+    &:focus-within:not(&--error) {
+      border-color: $base-primary;
+      border-width: $bw-lg !important;
+
+      &:hover {
+        outline: $bw-xl solid $hover-primary;
+      }
+    }
+
+    &--error {
+      border-color: $base-error !important;
+
+      &:hover:not(&--disabled) {
+        outline: $bw-xl solid $hover-error;
+      }
+    }
+  }
+}
+
+@mixin input-field($prefix) {
+  .#{$prefix}__container {
+    &__input {
+      @include fs-b-heavy;
+      color: $text-neutral-primary;
+
+      &::placeholder {
+        @include fs-b-heavy;
+        color: $text-neutral-tertiary;
+      }
+
+      &--disabled {
+        color: $text-neutral-tertiary-disabled;
+        background-color: transparent;
+
+        &::placeholder {
+          font-family: inherit;
+          color: $text-neutral-tertiary-disabled;
+        }
+      }
+    }
+  }
+}

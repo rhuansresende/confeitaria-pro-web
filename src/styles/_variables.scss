@@ -1,0 +1,547 @@
+@use "./base" as *;
+@use "./functions" as *;
+
+//neutral color
+$black-5: get-value("black-5");
+$black-10: get-value("black-10");
+$black-20: get-value("black-20");
+$black-30: get-value("black-30");
+$black-50: get-value("black-50");
+$black-100: get-value("black-100");
+
+$white-5: get-value("white-5");
+$white-10: get-value("white-10");
+$white-20: get-value("white-20");
+$white-30: get-value("white-30");
+$white-50: get-value("white-50");
+$white-100: get-value("white-100");
+
+//grayscale color
+$gray-0: get-value("gray-0");
+$gray-25: get-value("gray-25");
+$gray-50: get-value("gray-50");
+$gray-100: get-value("gray-100");
+$gray-200: get-value("gray-200");
+$gray-300: get-value("gray-300");
+$gray-400: get-value("gray-400");
+$gray-500: get-value("gray-500");
+$gray-600: get-value("gray-600");
+$gray-700: get-value("gray-700");
+$gray-800: get-value("gray-800");
+$gray-900: get-value("gray-900");
+$gray-1000: get-value("gray-1000");
+
+//system color
+$success-10: get-value("success-10");
+$success-20: get-value("success-20");
+$success-40: get-value("success-40");
+$success-100: get-value("success-100");
+$success-200: get-value("success-200");
+
+$warning-10: get-value("warning-10");
+$warning-20: get-value("warning-20");
+$warning-40: get-value("warning-40");
+$warning-100: get-value("warning-100");
+$warning-200: get-value("warning-200");
+
+$error-10: get-value("error-10");
+$error-20: get-value("error-20");
+$error-40: get-value("error-40");
+$error-100: get-value("error-100");
+$error-200: get-value("error-200");
+
+$info-10: get-value("info-10");
+$info-20: get-value("info-20");
+$info-40: get-value("info-40");
+$info-100: get-value("info-100");
+$info-200: get-value("info-200");
+
+//brand color
+$confeitaria-10: get-value("confeitaria-10");
+$confeitaria-20: get-value("confeitaria-20");
+$confeitaria-40: get-value("confeitaria-40");
+$confeitaria-100: get-value("confeitaria-100");
+$confeitaria-200: get-value("confeitaria-200");
+
+$complementary-10: get-value("complementary-10");
+$complementary-20: get-value("complementary-20");
+$complementary-40: get-value("complementary-40");
+$complementary-100: get-value("complementary-100");
+$complementary-200: get-value("complementary-200");
+
+$government-10: get-value("government-10");
+$government-20: get-value("government-20");
+$government-40: get-value("government-40");
+$government-100: get-value("government-100");
+$government-200: get-value("government-200");
+
+$complementary-gov-10: get-value("complementary-gov-10");
+$complementary-gov-20: get-value("complementary-gov-20");
+$complementary-gov-40: get-value("complementary-gov-40");
+$complementary-gov-100: get-value("complementary-gov-100");
+$complementary-gov-200: get-value("complementary-gov-200");
+
+//secondary color
+$amber-10: get-value("amber-10");
+$amber-20: get-value("amber-20");
+$amber-40: get-value("amber-40");
+$amber-100: get-value("amber-100");
+$amber-200: get-value("amber-200");
+$amber-300: get-value("amber-300");
+
+$magenta-10: get-value("magenta-10");
+$magenta-20: get-value("magenta-20");
+$magenta-40: get-value("magenta-40");
+$magenta-100: get-value("magenta-100");
+$magenta-200: get-value("magenta-200");
+$magenta-300: get-value("magenta-300");
+
+$emerald-10: get-value("emerald-10");
+$emerald-20: get-value("emerald-20");
+$emerald-40: get-value("emerald-40");
+$emerald-100: get-value("emerald-100");
+$emerald-200: get-value("emerald-200");
+$emerald-300: get-value("emerald-300");
+
+$pumpkin-10: get-value("pumpkin-10");
+$pumpkin-20: get-value("pumpkin-20");
+$pumpkin-40: get-value("pumpkin-40");
+$pumpkin-100: get-value("pumpkin-100");
+$pumpkin-200: get-value("pumpkin-200");
+$pumpkin-300: get-value("pumpkin-300");
+
+$green-10: get-value("green-10");
+$green-20: get-value("green-20");
+$green-40: get-value("green-40");
+$green-100: get-value("green-100");
+$green-200: get-value("green-200");
+$green-300: get-value("green-300");
+
+$orange-10: get-value("orange-10");
+$orange-20: get-value("orange-20");
+$orange-40: get-value("orange-40");
+$orange-100: get-value("orange-100");
+$orange-200: get-value("orange-200");
+$orange-300: get-value("orange-300");
+
+$navy-10: get-value("navy-10");
+$navy-20: get-value("navy-20");
+$navy-40: get-value("navy-40");
+$navy-100: get-value("navy-100");
+$navy-200: get-value("navy-200");
+$navy-300: get-value("navy-300");
+
+$brown-10: get-value("brown-10");
+$brown-20: get-value("brown-20");
+$brown-40: get-value("brown-40");
+$brown-100: get-value("brown-100");
+$brown-200: get-value("brown-200");
+$brown-300: get-value("brown-300");
+
+$cobalt-10: get-value("cobalt-10");
+$cobalt-20: get-value("cobalt-20");
+$cobalt-40: get-value("cobalt-40");
+$cobalt-100: get-value("cobalt-100");
+$cobalt-200: get-value("cobalt-200");
+$cobalt-300: get-value("cobalt-300");
+
+$denim-10: get-value("denim-10");
+$denim-20: get-value("denim-20");
+$denim-40: get-value("denim-40");
+$denim-100: get-value("denim-100");
+$denim-200: get-value("denim-200");
+$denim-300: get-value("denim-300");
+
+$mauve-10: get-value("mauve-10");
+$mauve-20: get-value("mauve-20");
+$mauve-40: get-value("mauve-40");
+$mauve-100: get-value("mauve-100");
+$mauve-200: get-value("mauve-200");
+$mauve-300: get-value("mauve-300");
+
+$teal-10: get-value("teal-10");
+$teal-20: get-value("teal-20");
+$teal-40: get-value("teal-40");
+$teal-100: get-value("teal-100");
+$teal-200: get-value("teal-200");
+$teal-300: get-value("teal-300");
+
+$lime-10: get-value("lime-10");
+$lime-20: get-value("lime-20");
+$lime-40: get-value("lime-40");
+$lime-100: get-value("lime-100");
+$lime-200: get-value("lime-200");
+$lime-300: get-value("lime-300");
+
+//primary themed color
+$bg-primary: get-value("bg-primary");
+$bg-primary-hover: get-value("bg-primary-hover");
+$bg-primary-disabled: get-value("bg-primary-disabled");
+$border-primary: get-value("border-primary");
+$border-primary-hover: get-value("border-primary-hover");
+$border-primary-disabled: get-value("border-primary-disabled");
+$base-primary: get-value("base-primary");
+$hover-primary: get-value("hover-primary");
+$active-primary: get-value("active-primary");
+$text-primary: get-value("text-primary");
+$text-primary-hover: get-value("text-primary-hover");
+$text-primary-disabled: get-value("text-primary-disabled");
+
+//complementary themed color
+$bg-complementary: get-value("bg-complementary");
+$bg-complementary-hover: get-value("bg-complementary-hover");
+$bg-complementary-disabled: get-value("bg-complementary-disabled");
+$border-complementary: get-value("border-complementary");
+$border-complementary-hover: get-value("border-complementary-hover");
+$border-complementary-disabled: get-value("border-complementary-disabled");
+$base-complementary: get-value("base-complementary");
+$hover-complementary: get-value("hover-complementary");
+$active-complementary: get-value("active-complementary");
+$text-complementary: get-value("text-complementary");
+$text-complementary-hover: get-value("text-complementary-hover");
+$text-complementary-disabled: get-value("text-complementary-disabled");
+
+//success themed color
+$bg-success: get-value("bg-success");
+$bg-success-hover: get-value("bg-success-hover");
+$bg-success-disabled: get-value("bg-success-disabled");
+$border-success: get-value("border-and-text-success");
+$border-success-hover: get-value("border-and-text-success-hover");
+$border-success-disabled: get-value("border-and-text-success-disabled");
+$base-success: get-value("success-100");
+$hover-success: get-value("success-40");
+$active-success: get-value("success-200");
+$text-success: get-value("border-and-text-success");
+$text-success-hover: get-value("border-and-text-success-hover");
+$text-success-disabled: get-value("border-and-text-success-disabled");
+
+//warning themed color
+$bg-warning: get-value("bg-warning");
+$bg-warning-hover: get-value("bg-warning-hover");
+$bg-warning-disabled: get-value("bg-warning-disabled");
+$border-warning: get-value("border-and-text-warning");
+$border-warning-hover: get-value("border-and-text-warning-hover");
+$border-warning-disabled: get-value("border-and-text-warning-disabled");
+$base-warning: get-value("warning-100");
+$hover-warning: get-value("warning-40");
+$active-warning: get-value("warning-200");
+$text-warning: get-value("border-and-text-warning");
+$text-warning-hover: get-value("border-and-text-warning-hover");
+$text-warning-disabled: get-value("border-and-text-warning-disabled");
+
+//error themed color
+$bg-error: get-value("bg-error");
+$bg-error-hover: get-value("bg-error-hover");
+$bg-error-disabled: get-value("bg-error-disabled");
+$border-error: get-value("border-and-text-error");
+$border-error-hover: get-value("border-and-text-error-hover");
+$border-error-disabled: get-value("border-and-text-error-disabled");
+$base-error: get-value("error-100");
+$hover-error: get-value("error-40");
+$active-error: get-value("error-200");
+$text-error: get-value("border-and-text-error");
+$text-error-hover: get-value("border-and-text-error-hover");
+$text-error-disabled: get-value("border-and-text-error-disabled");
+
+//info themed color
+$bg-info: get-value("bg-info");
+$bg-info-hover: get-value("bg-info-hover");
+$bg-info-disabled: get-value("bg-info-disabled");
+$border-info: get-value("border-and-text-info");
+$border-info-hover: get-value("border-and-text-info-hover");
+$border-info-disabled: get-value("border-and-text-info-disabled");
+$base-info: get-value("info-100");
+$hover-info: get-value("info-40");
+$active-info: get-value("info-200");
+$text-info: get-value("border-and-text-info");
+$text-info-hover: get-value("border-and-text-info-hover");
+$text-info-disabled: get-value("border-and-text-info-disabled");
+
+//amber themed color
+$bg-amber: get-value("bg-amber");
+$bg-amber-hover: get-value("bg-amber-hover");
+$bg-amber-disabled: get-value("bg-amber-disabled");
+$border-amber: get-value("border-and-text-amber");
+$border-amber-hover: get-value("border-and-text-amber-hover");
+$border-amber-disabled: get-value("border-and-text-amber-disabled");
+$base-amber: get-value("amber-100");
+$hover-amber: get-value("amber-40");
+$active-amber: get-value("amber-200");
+$text-amber: get-value("border-and-text-amber");
+$text-amber-hover: get-value("border-and-text-amber-hover");
+$text-amber-disabled: get-value("border-and-text-amber-disabled");
+
+//magenta themed color
+$bg-magenta: get-value("bg-magenta");
+$bg-magenta-hover: get-value("bg-magenta-hover");
+$bg-magenta-disabled: get-value("bg-magenta-disabled");
+$border-magenta: get-value("border-and-text-magenta");
+$border-magenta-hover: get-value("border-and-text-magenta-hover");
+$border-magenta-disabled: get-value("border-and-text-magenta-disabled");
+$base-magenta: get-value("magenta-100");
+$hover-magenta: get-value("magenta-40");
+$active-magenta: get-value("magenta-200");
+$text-magenta: get-value("border-and-text-magenta");
+$text-magenta-hover: get-value("border-and-text-magenta-hover");
+$text-magenta-disabled: get-value("border-and-text-magenta-disabled");
+
+//emerald themed color
+$bg-emerald: get-value("bg-emerald");
+$bg-emerald-hover: get-value("bg-emerald-hover");
+$bg-emerald-disabled: get-value("bg-emerald-disabled");
+$border-emerald: get-value("border-and-text-emerald");
+$border-emerald-hover: get-value("border-and-text-emerald-hover");
+$border-emerald-disabled: get-value("border-and-text-emerald-disabled");
+$base-emerald: get-value("emerald-100");
+$hover-emerald: get-value("emerald-40");
+$active-emerald: get-value("emerald-200");
+$text-emerald: get-value("border-and-text-emerald");
+$text-emerald-hover: get-value("border-and-text-emerald-hover");
+$text-emerald-disabled: get-value("border-and-text-emerald-disabled");
+
+//pumpkin themed color
+$bg-pumpkin: get-value("bg-pumpkin");
+$bg-pumpkin-hover: get-value("bg-pumpkin-hover");
+$bg-pumpkin-disabled: get-value("bg-pumpkin-disabled");
+$border-pumpkin: get-value("border-and-text-pumpkin");
+$border-pumpkin-hover: get-value("border-and-text-pumpkin-hover");
+$border-pumpkin-disabled: get-value("border-and-text-pumpkin-disabled");
+$base-pumpkin: get-value("pumpkin-100");
+$hover-pumpkin: get-value("pumpkin-40");
+$active-pumpkin: get-value("pumpkin-200");
+$text-pumpkin: get-value("border-and-text-pumpkin");
+$text-pumpkin-hover: get-value("border-and-text-pumpkin-hover");
+$text-pumpkin-disabled: get-value("border-and-text-pumpkin-disabled");
+
+//green themed color
+$bg-green: get-value("bg-green");
+$bg-green-hover: get-value("bg-green-hover");
+$bg-green-disabled: get-value("bg-green-disabled");
+$border-green: get-value("border-and-text-green");
+$border-green-hover: get-value("border-and-text-green-hover");
+$border-green-disabled: get-value("border-and-text-green-disabled");
+$base-green: get-value("green-100");
+$hover-green: get-value("green-40");
+$active-green: get-value("green-200");
+$text-green: get-value("border-and-text-green");
+$text-green-hover: get-value("border-and-text-green-hover");
+$text-green-disabled: get-value("border-and-text-green-disabled");
+
+//orange themed color
+$bg-orange: get-value("bg-orange");
+$bg-orange-hover: get-value("bg-orange-hover");
+$bg-orange-disabled: get-value("bg-orange-disabled");
+$border-orange: get-value("border-and-text-orange");
+$border-orange-hover: get-value("border-and-text-orange-hover");
+$border-orange-disabled: get-value("border-and-text-orange-disabled");
+$base-orange: get-value("orange-100");
+$hover-orange: get-value("orange-40");
+$active-orange: get-value("orange-200");
+$text-orange: get-value("border-and-text-orange");
+$text-orange-hover: get-value("border-and-text-orange-hover");
+$text-orange-disabled: get-value("border-and-text-orange-disabled");
+
+//navy themed color
+$bg-navy: get-value("bg-navy");
+$bg-navy-hover: get-value("bg-navy-hover");
+$bg-navy-disabled: get-value("bg-navy-disabled");
+$border-navy: get-value("border-and-text-navy");
+$border-navy-hover: get-value("border-and-text-navy-hover");
+$border-navy-disabled: get-value("border-and-text-navy-disabled");
+$base-navy: get-value("navy-100");
+$hover-navy: get-value("navy-40");
+$active-navy: get-value("navy-200");
+$text-navy: get-value("border-and-text-navy");
+$text-navy-hover: get-value("border-and-text-navy-hover");
+$text-navy-disabled: get-value("border-and-text-navy-disabled");
+
+//brown themed color
+$bg-brown: get-value("bg-brown");
+$bg-brown-hover: get-value("bg-brown-hover");
+$bg-brown-disabled: get-value("bg-brown-disabled");
+$border-brown: get-value("border-and-text-brown");
+$border-brown-hover: get-value("border-and-text-brown-hover");
+$border-brown-disabled: get-value("border-and-text-brown-disabled");
+$base-brown: get-value("brown-100");
+$hover-brown: get-value("brown-40");
+$active-brown: get-value("brown-200");
+$text-brown: get-value("border-and-text-brown");
+$text-brown-hover: get-value("border-and-text-brown-hover");
+$text-brown-disabled: get-value("border-and-text-brown-disabled");
+
+//cobalt themed color
+$bg-cobalt: get-value("bg-cobalt");
+$bg-cobalt-hover: get-value("bg-cobalt-hover");
+$bg-cobalt-disabled: get-value("bg-cobalt-disabled");
+$border-cobalt: get-value("border-and-text-cobalt");
+$border-cobalt-hover: get-value("border-and-text-cobalt-hover");
+$border-cobalt-disabled: get-value("border-and-text-cobalt-disabled");
+$base-cobalt: get-value("cobalt-100");
+$hover-cobalt: get-value("cobalt-40");
+$active-cobalt: get-value("cobalt-200");
+$text-cobalt: get-value("border-and-text-cobalt");
+$text-cobalt-hover: get-value("border-and-text-cobalt-hover");
+$text-cobalt-disabled: get-value("border-and-text-cobalt-disabled");
+
+//denim themed color
+$bg-denim: get-value("bg-denim");
+$bg-denim-hover: get-value("bg-denim-hover");
+$bg-denim-disabled: get-value("bg-denim-disabled");
+$border-denim: get-value("border-and-text-denim");
+$border-denim-hover: get-value("border-and-text-denim-hover");
+$border-denim-disabled: get-value("border-and-text-denim-disabled");
+$base-denim: get-value("denim-100");
+$hover-denim: get-value("denim-40");
+$active-denim: get-value("denim-200");
+$text-denim: get-value("border-and-text-denim");
+$text-denim-hover: get-value("border-and-text-denim-hover");
+$text-denim-disabled: get-value("border-and-text-denim-disabled");
+
+//mauve themed color
+$bg-mauve: get-value("bg-mauve");
+$bg-mauve-hover: get-value("bg-mauve-hover");
+$bg-mauve-disabled: get-value("bg-mauve-disabled");
+$border-mauve: get-value("border-and-text-mauve");
+$border-mauve-hover: get-value("border-and-text-mauve-hover");
+$border-mauve-disabled: get-value("border-and-text-mauve-disabled");
+$base-mauve: get-value("mauve-100");
+$hover-mauve: get-value("mauve-40");
+$active-mauve: get-value("mauve-200");
+$text-mauve: get-value("border-and-text-mauve");
+$text-mauve-hover: get-value("border-and-text-mauve-hover");
+$text-mauve-disabled: get-value("border-and-text-mauve-disabled");
+
+//teal themed color
+$bg-teal: get-value("bg-teal");
+$bg-teal-hover: get-value("bg-teal-hover");
+$bg-teal-disabled: get-value("bg-teal-disabled");
+$border-teal: get-value("border-and-text-teal");
+$border-teal-hover: get-value("border-and-text-teal-hover");
+$border-teal-disabled: get-value("border-and-text-teal-disabled");
+$base-teal: get-value("teal-100");
+$hover-teal: get-value("teal-40");
+$active-teal: get-value("teal-200");
+$text-teal: get-value("border-and-text-teal");
+$text-teal-hover: get-value("border-and-text-teal-hover");
+$text-teal-disabled: get-value("border-and-text-teal-disabled");
+
+//lime themed color
+$bg-lime: get-value("bg-lime");
+$bg-lime-hover: get-value("bg-lime-hover");
+$bg-lime-disabled: get-value("bg-lime-disabled");
+$border-lime: get-value("border-and-text-lime");
+$border-lime-hover: get-value("border-and-text-lime-hover");
+$border-lime-disabled: get-value("border-and-text-lime-disabled");
+$base-lime: get-value("lime-100");
+$hover-lime: get-value("lime-40");
+$active-lime: get-value("lime-200");
+$text-lime: get-value("border-and-text-lime");
+$text-lime-hover: get-value("border-and-text-lime-hover");
+$text-lime-disabled: get-value("border-and-text-lime-disabled");
+
+//background themed color
+$bg-neutral-primary: get-value("bg-neutral-primary");
+$bg-neutral-secondary: get-value("bg-neutral-secondary");
+$bg-neutral-canvas: get-value("bg-neutral-canvas");
+$bg-component-able: get-value("bg-component-able");
+$bg-component-disabled: get-value("bg-component-disabled");
+$bg-incolor-high: get-value("bg-incolor-high");
+$bg-incolor-low: get-value("bg-incolor-low");
+
+//text themed color
+$text-neutral-primary: get-value("text-neutral-primary");
+$text-neutral-secondary: get-value("text-neutral-secondary");
+$text-neutral-tertiary: get-value("text-neutral-tertiary");
+$text-neutral-primary-disabled: get-value("text-neutral-primary-disabled");
+$text-neutral-secondary-disabled: get-value("text-neutral-secondary-disabled");
+$text-neutral-tertiary-disabled: get-value("text-neutral-tertiary-disabled");
+$text-actions: get-value("text-actions");
+
+//border themed color
+$border-neutral-primary: get-value("border-neutral-primary");
+$border-neutral-secondary: get-value("border-neutral-secondary");
+$border-neutral-hover: get-value("border-neutral-hover");
+$border-neutral-disabled: get-value("border-neutral-disabled");
+
+//footer themed color
+$footer-bg-primary: get-value("footer-bg-primary");
+
+//spacing
+$spacing-none: 0;
+$spacing-2xs: $spacer * 0.125;
+$spacing-xs: $spacer * 0.25;
+$spacing-sm: $spacer * 0.5;
+$spacing-md: $spacer;
+$spacing-lg: $spacer * 1.5;
+$spacing-xl: $spacer * 2;
+$spacing-2xl: $spacer * 4;
+$spacing-3xl: $spacer * 6;
+
+//border
+//border style
+$bs-solid: solid;
+$bs-dashed: dashed;
+$bs-dotted: dotted;
+
+//border width
+$bw-sm: $spacer * 0.0313;
+$bw-md: $spacer * 0.0625;
+$bw-lg: $spacer * 0.125;
+$bw-xl: $spacer * 0.25;
+$bw-2xl: $spacer * 0.375;
+$bw-3xl: $spacer * 0.5;
+
+//border radius
+$br-3xs: $spacer * 0.25;
+$br-2xs: $spacer * 0.5;
+$br-xs: $spacer * 0.75;
+$br-sm: $spacer;
+$br-md: $spacer * 1.25;
+$br-lg: $spacer * 1.5;
+$br-xl: $spacer * 2;
+$br-2xl: $spacer * 4;
+$br-3xl: $spacer * 8;
+$br-4xl: $spacer * 22.5;
+
+//typography
+//font-family
+$ff-poppins: "Poppins";
+
+//font-weight
+$fw-normal: 300;
+$fw-medium: 400;
+$fw-strong: 500;
+$fw-superstrong: 600;
+
+//font-size
+$fs-subtractor: 0.125;
+$fs-3xs: ($spacer - $fs-subtractor) * 0.5;
+$fs-2xs: ($spacer - $fs-subtractor) * 0.625;
+$fs-xs: ($spacer - $fs-subtractor) * 0.75;
+$fs-sm: ($spacer - $fs-subtractor) * 0.875;
+$fs-md: ($spacer - $fs-subtractor);
+$fs-lg: ($spacer - $fs-subtractor) * 1.25;
+$fs-xl: ($spacer - $fs-subtractor) * 1.5;
+$fs-2xl: ($spacer - $fs-subtractor) * 2;
+$fs-3xl: ($spacer - $fs-subtractor) * 2.5;
+$fs-4xl: ($spacer - $fs-subtractor) * 3;
+$fs-5xl: ($spacer - $fs-subtractor) * 4;
+
+//transition
+$transition-duration: get-value("transition-duration");
+$transition-timing-function: get-value("transition-timing-function");
+$transition-delay: get-value("transition-delay");
+
+//breakpoints
+$bp-xs-min-width: 0rem; // 0px
+$bp-xs-max-width: 37.4375rem; // 599px
+$bp-sm-min-width: 37.5rem; // 600px
+$bp-sm-max-width: 59.9375rem; // 959px
+$bp-md-min-width: 60rem; // 960px
+$bp-md-max-width: 79.9375rem; // 1279px
+$bp-lg-min-width: 80rem; // 1280px
+$bp-lg-max-width: 119.9375rem; // 1919px
+$bp-xl-min-width: 120rem; // 1920px
+$bp-xl-max-width: 147.4375rem; // 2359px
+$bp-2xl-min-width: 147.5rem; // 2360px
+$bp-2xl-max-width: 312.5rem; // 5000px

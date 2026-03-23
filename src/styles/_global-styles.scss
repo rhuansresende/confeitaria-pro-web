@@ -1,0 +1,11 @@
+@use "./mixins-typography" as *;
+@use "./variables" as *;
+
+.mat-tooltip {
+  @include fs-c1-heavy;
+
+  font-family: $ff-poppins !important;
+  background-color: $text-neutral-primary !important;
+  color: $bg-neutral-primary !important;
+  padding: $spacing-sm 0.75rem !important;
+}

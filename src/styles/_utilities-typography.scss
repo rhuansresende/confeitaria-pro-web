@@ -1,0 +1,174 @@
+@use "./base" as *;
+@use "./variables" as *;
+@use "./mixins-typography" as *;
+
+//font-weights
+$font-weights: (
+  "normal": $fw-normal,
+  "medium": $fw-medium,
+  "strong": $fw-strong,
+  "superstrong": $fw-superstrong
+);
+
+.#{$class} {
+  @each $weight-name, $font-weight in $font-weights {
+    .#{$prefix}fw-#{$weight-name} {
+      font-weight: $font-weight !important;
+    }
+  }
+}
+
+//font-sizes
+$font-sizes: (
+  "3xs": $fs-3xs,
+  "2xs": $fs-2xs,
+  "xs": $fs-xs,
+  "sm": $fs-sm,
+  "md": $fs-md,
+  "lg": $fs-lg,
+  "xl": $fs-xl,
+  "2xl": $fs-2xl,
+  "3xl": $fs-3xl,
+  "4xl": $fs-4xl,
+  "5xl": $fs-5xl
+);
+
+.#{$class} {
+  @each $size-name, $font-size in $font-sizes {
+    .#{$prefix}fs-#{$size-name} {
+      font-size: $font-size !important;
+    }
+  }
+}
+
+.#{$class} {
+  //
+  .#{$prefix} {
+    //text
+    &text-uppercase {
+      text-transform: uppercase !important;
+    }
+
+    &text-lowercase {
+      text-transform: lowercase !important;
+    }
+
+    &text-capitalize {
+      text-transform: capitalize !important;
+    }
+
+    &text-italic {
+      font-style: italic !important;
+    }
+
+    &text-underline {
+      text-decoration: underline !important;
+    }
+
+    //font-styles
+    //display-1-regular
+    &fs-d1-regular {
+      @include fs-d1-regular;
+    }
+
+    //display-1-heavy
+    &fs-d1-heavy {
+      @include fs-d1-heavy;
+    }
+
+    //display-2-regular
+    &fs-d2-regular {
+      @include fs-d2-regular;
+    }
+
+    //display-2-heavy
+    &fs-d2-heavy {
+      @include fs-d2-heavy;
+    }
+
+    //display-3-regular
+    &fs-d3-regular {
+      @include fs-d3-regular;
+    }
+
+    //display-3-heavy
+    &fs-d3-heavy {
+      @include fs-d3-heavy;
+    }
+
+    //title-1-regular
+    &fs-t1-regular {
+      @include fs-t1-regular;
+    }
+
+    //title-1-heavy
+    &fs-t1-heavy {
+      @include fs-t1-heavy;
+    }
+
+    //title-2-regular
+    &fs-t2-regular {
+      @include fs-t2-regular;
+    }
+
+    //title-1-heavy
+    &fs-t2-heavy {
+      @include fs-t2-heavy;
+    }
+
+    //headline-regular
+    &fs-hl-regular {
+      @include fs-hl-regular;
+    }
+
+    //headline-heavy
+    &fs-hl-heavy {
+      @include fs-hl-heavy;
+    }
+
+    //subheadline-regular
+    &fs-sh-regular {
+      @include fs-sh-regular;
+    }
+
+    //subheadline-heavy
+    &fs-sh-heavy {
+      @include fs-sh-heavy;
+    }
+
+    //body-regular
+    &fs-b-regular {
+      @include fs-b-regular;
+    }
+
+    //body-regular
+    &fs-b-heavy {
+      @include fs-b-heavy;
+    }
+
+    //caption-1-regular
+    &fs-c1-regular {
+      @include fs-c1-regular;
+    }
+
+    //caption-1-heavy
+    &fs-c1-heavy {
+      @include fs-c1-heavy;
+    }
+
+    //caption-2-regular
+    &fs-c2-regular {
+      @include fs-c2-regular;
+    }
+
+    //caption-2-heavy
+    &fs-c2-heavy {
+      @include fs-c2-heavy;
+    }
+
+    // extra-small
+    &fs-e-small {
+      @include fs-e-small;
+    }
+  }
+}

@@ -1,0 +1,49 @@
+/*
+@use 'styles/variables' as *;
+
+
+$consultar-unidades: #{consultar-unidades};
+
+.#{consultar-unidades} {
+
+  &__title {
+    &__text {
+      color: $ex-text-neutral-primary;
+      @include ex-fs-hl-heavy;
+    }
+  }
+
+  &__card_letras {
+    background-color: $ex-bg-neutral-primary;
+    border: $ex-bw-md $ex-bs-solid $ex-border-neutral-primary;
+    padding: $ex-spacing-sm;
+    border-radius: $ex-br-lg;
+  }
+
+  &__card_unidades {
+    display: flex;
+    flex-direction: column;
+    background-color: $ex-bg-neutral-primary;
+    border: $ex-bw-md $ex-bs-solid $ex-border-neutral-primary;
+    padding: $ex-spacing-md;
+    border-radius: $ex-br-lg;
+    gap: $ex-spacing-md;
+    box-sizing: border-box;
+    margin-bottom: $ex-spacing-xl;
+    margin-left: $ex-spacing-sm;
+    margin-right: $ex-spacing-sm;
+
+    &__title {
+      color: $ex-text-neutral-primary;
+      @include ex-fs-sh-heavy;
+    }
+
+    &__address {
+      color: $ex-text-neutral-secondary;
+      @include ex-fs-c1-regular;
+    }
+  }
+
+
+}
+*/

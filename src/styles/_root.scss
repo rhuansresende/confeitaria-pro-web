@@ -1,0 +1,241 @@
+@use "sass:map";
+
+@use "./base" as *;
+
+//neutral colors
+$neutral-colors-opacities: 5, 10, 20, 30, 50, 100;
+
+$neutral-colors: (
+  "black": #000000,
+  "white": #ffffff
+);
+
+:root {
+  @each $name, $color in $neutral-colors {
+    @each $opacity in $neutral-colors-opacities {
+      --#{$prefix}#{$name}-#{$opacity}: #{get-color-definition($color, $opacity)};
+    }
+  }
+}
+
+//grayscale colors
+$grayscale-colors: (
+  "0": map.get($neutral-colors, "white"),
+  "25": #fcfcfd,
+  "50": #f4f4f4,
+  "100": #eaecf0,
+  "200": #dee1e6,
+  "300": #d0d5dd,
+  "400": #c1c8d5,
+  "500": #939cad,
+  "600": #616b78,
+  "700": #343942,
+  "800": #2b323c,
+  "900": #282f3b,
+  "1000": #13161c
+);
+
+:root {
+  @each $name, $color in $grayscale-colors {
+    --#{$prefix}gray-#{$name}: #{get-color-definition($color)};
+  }
+}
+
+//system colors
+$system-colors-opacities: 10, 20, 40, 100;
+
+$system-colors: (
+  "success": #2fbd5d,
+  "warning": #f29c33,
+  "error": #eb4454,
+  "info": #17a2b8
+);
+
+$opacity-system-colors: (
+  "success-200": #1b9d45,
+  "warning-200": #df8314,
+  "error-200": #ca2535,
+  "info-200": #188394
+);
+
+:root {
+  @each $name, $color in $system-colors {
+    @each $opacity in $system-colors-opacities {
+      --#{$prefix}#{$name}-#{$opacity}: #{get-color-definition($color, $opacity)};
+    }
+  }
+
+  @each $name, $color in $opacity-system-colors {
+    --#{$prefix}#{$name}: #{get-color-definition($color)};
+  }
+}
+
+//brand colors
+$brand-colors-opacities: $system-colors-opacities;
+
+$brand-colors: (
+  "expresso": #0b7675,
+  "complementary-ex": #314c59,
+  "government": #15967d,
+  "complementary-gov": #0c5748
+);
+
+$opacity-brand-colors: (
+  "expresso-200": #0c5352,
+  "complementary-200": #1c3644,
+  "government-200": #10715e,
+  "complementary-gov-200": #084136
+);
+
+:root {
+  @each $name, $color in $brand-colors {
+    @each $opacity in $brand-colors-opacities {
+      --#{$prefix}#{$name}-#{$opacity}: #{get-color-definition($color, $opacity)};
+    }
+  }
+
+  @each $name, $color in $opacity-brand-colors {
+    --#{$prefix}#{$name}: #{get-color-definition($color)};
+  }
+}
+
+//secondary colors
+$secondary-colors-opacities: $system-colors-opacities;
+
+$secondary-colors: (
+  "amber": #f6b600,
+  "magenta": #f0047f,
+  "emerald": #1abc9c,
+  "pumpkin": #e74c3c,
+  "green": #076d1a,
+  "orange": #f37b17,
+  "navy": #0f50a8,
+  "brown": #a05f35,
+  "cobalt": #2980b9,
+  "denim": #34495e,
+  "mauve": #9b59b6,
+  "teal": #228696,
+  "lime": #a4be2a
+);
+
+$opacity-secondary-colors: (
+  "amber-200": #c59200,
+  "amber-300": #946d00,
+  "magenta-200": #c00366,
+  "magenta-300": #90024c,
+  "emerald-200": #15967d,
+  "emerald-300": #10715e,
+  "pumpkin-200": #b93d30,
+  "pumpkin-300": #8b2e24,
+  "green-200": #065815,
+  "green-300": #04420f,
+  "orange-200": #c36213,
+  "orange-300": #8b2e24,
+  "navy-200": #0c4086,
+  "navy-300": #093065,
+  "brown-200": #804c2a,
+  "brown-300": #603920,
+  "cobalt-200": #216694,
+  "cobalt-300": #194d6f,
+  "denim-200": #2a3a4b,
+  "denim-300": #1f2c38,
+  "mauve-200": #7c4792,
+  "mauve-300": #5d356d,
+  "teal-200": #1b6b78,
+  "teal-300": #14505a,
+  "lime-200": #839822,
+  "lime-300": #627219
+);
+
+:root {
+  @each $name, $color in $secondary-colors {
+    @each $opacity in $secondary-colors-opacities {
+      --#{$prefix}#{$name}-#{$opacity}: #{get-color-definition($color, $opacity)};
+    }
+  }
+
+  @each $name, $color in $opacity-secondary-colors {
+    --#{$prefix}#{$name}: #{get-color-definition($color)};
+  }
+}
+
+//main context
+$citizen-contexts: (
+  "primary": "expresso",
+  "complementary": "complementary-ex"
+);
+
+@each $context, $variable in $citizen-contexts {
+  :root {
+    --#{$prefix}bg-#{$context}: var(--#{$prefix}#{$variable}-20);
+    --#{$prefix}bg-#{$context}-hover: var(--#{$prefix}#{$variable}-40);
+    --#{$prefix}bg-#{$context}-disabled: var(--#{$prefix}#{$variable}-10);
+    --#{$prefix}border-#{$context}: var(--#{$prefix}#{$variable}-100);
+    --#{$prefix}border-#{$context}-hover: var(--#{$prefix}#{$variable}-200);
+    --#{$prefix}border-#{$context}-disabled: var(--#{$prefix}#{$variable}-40);
+    --#{$prefix}base-#{$context}: var(--#{$prefix}#{$variable}-100);
+    --#{$prefix}hover-#{$context}: var(--#{$prefix}#{$variable}-40);
+    --#{$prefix}active-#{$context}: var(--#{$prefix}#{$variable}-200);
+    --#{$prefix}text-#{$context}: var(--#{$prefix}#{$variable}-100);
+    --#{$prefix}text-#{$context}-hover: var(--#{$prefix}#{$variable}-200);
+    --#{$prefix}text-#{$context}-disabled: var(--#{$prefix}#{$variable}-40);
+  }
+}
+
+//context
+$contexts: ("success", "warning", "error", "info", "amber", "magenta", "emerald", "pumpkin", "green", "orange", "navy", "brown", "cobalt", "denim", "mauve", "teal", "lime");
+
+@each $context in $contexts {
+  :root {
+    --#{$prefix}bg-#{$context}: var(--#{$prefix}#{$context}-20);
+    --#{$prefix}bg-#{$context}-hover: var(--#{$prefix}#{$context}-40);
+    --#{$prefix}bg-#{$context}-disabled: var(--#{$prefix}#{$context}-10);
+    --#{$prefix}border-and-text-#{$context}: var(--#{$prefix}#{$context}-100);
+    --#{$prefix}border-and-text-#{$context}-hover: var(--#{$prefix}#{$context}-200);
+    --#{$prefix}border-and-text-#{$context}-disabled: var(--#{$prefix}#{$context}-40);
+  }
+}
+
+//background context
+:root {
+  --#{$prefix}bg-neutral-primary: var(--#{$prefix}gray-0);
+  --#{$prefix}bg-neutral-secondary: var(--#{$prefix}gray-50);
+  --#{$prefix}bg-neutral-canvas: var(--#{$prefix}gray-100);
+  --#{$prefix}bg-component-able: var(--#{$prefix}gray-50);
+  --#{$prefix}bg-component-disabled: var(--#{$prefix}gray-100);
+  --#{$prefix}bg-incolor-high: var(--#{$prefix}black-10);
+  --#{$prefix}bg-incolor-low: var(--#{$prefix}black-5);
+}
+
+//text context
+:root {
+  --#{$prefix}text-neutral-primary: var(--#{$prefix}gray-1000);
+  --#{$prefix}text-neutral-secondary: var(--#{$prefix}gray-700);
+  --#{$prefix}text-neutral-tertiary: var(--#{$prefix}gray-600);
+  --#{$prefix}text-neutral-primary-disabled: var(--#{$prefix}gray-500);
+  --#{$prefix}text-neutral-secondary-disabled: var(--#{$prefix}gray-400);
+  --#{$prefix}text-neutral-tertiary-disabled: var(--#{$prefix}gray-300);
+  --#{$prefix}text-actions: var(--#{$prefix}gray-0);
+}
+
+//border context
+:root {
+  --#{$prefix}border-neutral-primary: var(--#{$prefix}gray-400);
+  --#{$prefix}border-neutral-secondary: var(--#{$prefix}gray-300);
+  --#{$prefix}border-neutral-hover: var(--#{$prefix}gray-500);
+  --#{$prefix}border-neutral-disabled: var(--#{$prefix}gray-200);
+}
+
+//footer context
+:root {
+  --#{$prefix}footer-bg-primary: var(--#{$prefix}expresso-200);
+}
+
+//transition
+:root {
+  --#{$prefix}transition-on: 0.1s;
+  --#{$prefix}transition-off: 0s;
+  --#{$prefix}transition-duration: var(--#{$prefix}transition-on);
+  --#{$prefix}transition-timing-function: ease-in;
+  --#{$prefix}transition-delay: 0s;
+}

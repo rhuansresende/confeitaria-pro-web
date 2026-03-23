@@ -1,0 +1,114 @@
+@use "./base" as *;
+@use "./variables" as *;
+
+//font-style
+@mixin font-style($font-weight, $font-size, $line-height) {
+  font-weight: $font-weight !important;
+  font-size: $font-size !important;
+  line-height: $line-height !important;
+}
+
+//display-1-regular
+@mixin fs-d1-regular {
+  @include font-style($fw-strong, $fs-5xl, 100%);
+}
+
+//display-1-heavy
+@mixin fs-d1-heavy {
+  @include font-style($fw-superstrong, $fs-5xl, 100%);
+}
+
+//display-2-regular
+@mixin fs-d2-regular {
+  @include font-style($fw-strong, $fs-4xl, 110%);
+}
+
+//display-2-heavy
+@mixin fs-d2-heavy {
+  @include font-style($fw-superstrong, $fs-4xl, 110%);
+}
+
+//display-3-regular
+@mixin fs-d3-regular {
+  @include font-style($fw-medium, $fs-3xl, 110%);
+}
+
+//display-3-heavy
+@mixin fs-d3-heavy {
+  @include font-style($fw-strong, $fs-3xl, 110%);
+}
+
+//title-1-regular
+@mixin fs-t1-regular {
+  @include font-style($fw-medium, $fs-2xl, 120%);
+}
+
+//title-1-heavy
+@mixin fs-t1-heavy {
+  @include font-style($fw-strong, $fs-2xl, 120%);
+}
+
+//title-2-regular
+@mixin fs-t2-regular {
+  @include font-style($fw-medium, $fs-xl, 130%);
+}
+
+//title-2-heavy
+@mixin fs-t2-heavy {
+  @include font-style($fw-strong, $fs-xl, 130%);
+}
+
+//headline-regular
+@mixin fs-hl-regular {
+  @include font-style($fw-medium, $fs-lg, 130%);
+}
+
+//headline-heavy
+@mixin fs-hl-heavy {
+  @include font-style($fw-strong, $fs-lg, 130%);
+}
+
+//subheadline-regular
+@mixin fs-sh-regular {
+  @include font-style($fw-medium, $fs-md, 130%);
+}
+
+//subheadline-heavy
+@mixin fs-sh-heavy {
+  @include font-style($fw-strong, $fs-md, 130%);
+}
+
+//body-regular
+@mixin fs-b-regular {
+  @include font-style($fw-normal, $fs-md, 160%);
+}
+
+//body-heavy
+@mixin fs-b-heavy {
+  @include font-style($fw-medium, $fs-md, 160%);
+}
+
+//caption-1-regular
+@mixin fs-c1-regular {
+  @include font-style($fw-medium, $fs-sm, 125%);
+}
+
+//caption-1-heavy
+@mixin fs-c1-heavy {
+  @include font-style($fw-strong, $fs-sm, 125%);
+}
+
+//caption-2-regular
+@mixin fs-c2-regular {
+  @include font-style($fw-medium, $fs-xs, 105%);
+}
+
+//caption-2-heavy
+@mixin fs-c2-heavy {
+  @include font-style($fw-strong, $fs-xs, 105%);
+}
+
+//extra-small
+@mixin fs-e-small {
+  @include font-style($fw-strong, $fs-3xs, 105%);
+}

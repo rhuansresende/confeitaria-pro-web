@@ -1,0 +1,45 @@
+<div class="login-container"
+     fxLayout="column"
+     fxLayoutAlign="center center">
+
+  <div class="login-card"
+       fxLayout="column"
+       fxLayoutGap="1rem">
+
+    <!-- Header -->
+    <div class="login-header"
+         fxLayout="column"
+         fxLayoutAlign="center center">
+      <h1>Confeitaria Pro</h1>
+      <span>Acesse sua conta</span>
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="formLogin"
+          (ngSubmit)="login()"
+          fxLayout="column"
+          fxLayoutGap="0.75rem">
+
+      <input
+        type="email"
+        formControlName="email"
+        placeholder="Email"
+        class="input"
+      />
+
+      <input
+        type="password"
+        formControlName="password"
+        placeholder="Senha"
+        class="input"
+      />
+
+      <button type="submit" class="btn-primary">
+        Entrar
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

@@ -1,0 +1,84 @@
+@use "./mixins-typography" as *;
+
+@mixin chat-markdown-to-html {
+  ::ng-deep {
+    overflow-wrap: anywhere;
+
+    * {
+      * {
+        margin-bottom: $spacing-xs;
+      }
+    }
+
+    h1 {
+      @include fs-t2-heavy;
+    }
+
+    h2 {
+      @include fs-hl-heavy;
+    }
+
+    h3 {
+      @include fs-sh-heavy;
+    }
+
+    h4 {
+      @include fs-sh-heavy;
+    }
+
+    strong,
+    b {
+      @include fs-c1-heavy;
+      display: inline-block;
+    }
+
+    span {
+      display: inline-block;
+    }
+
+    a {
+      color: $base-primary !important;
+      text-decoration: none !important;
+      display: inline-block !important;
+      @include fs-c1-heavy;
+    }
+
+    ul {
+      padding-left: $spacing-lg;
+
+      li {
+        list-style: disc;
+
+        ol {
+          li {
+            list-style: decimal;
+          }
+        }
+      }
+    }
+
+    ol {
+      padding-left: $spacing-lg;
+
+      li {
+        list-style: decimal;
+
+        ul {
+          li {
+            list-style: disc;
+          }
+        }
+      }
+    }
+
+    hr {
+      height: 0.0625rem;
+      color: $border-neutral-primary;
+      background-color: $border-neutral-primary;
+      border: none;
+      margin-top: $spacing-xs;
+      margin-bottom: $spacing-xs;
+      width: 100%;
+    }
+  }
+}

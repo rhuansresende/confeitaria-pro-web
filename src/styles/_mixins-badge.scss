@@ -1,0 +1,122 @@
+@use "sass:math";
+
+@use "./base" as *;
+@use "./variables" as *;
+@use "./mixins-typography" as *;
+
+// badge
+$badge-size-xs: 0.75rem;
+$badge-size-sm: 1rem;
+$badge-size-md: 1.125rem;
+$badge-size-lg: 1.5rem;
+
+$badge-prefix: #{$prefix}badge;
+
+@mixin badge-directive {
+  &.#{$badge-prefix}-container {
+    position: relative;
+
+    .#{$badge-prefix} {
+      position: absolute;
+      display: inline-block;
+      background-color: $text-error-hover;
+      color: $text-actions;
+      border-color: $border-neutral-secondary;
+      border-radius: $br-xs;
+      border-style: $bs-solid;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      text-align: center;
+      pointer-events: none;
+      z-index: 50;
+      box-shadow: 0 0.0625rem 0.0625rem 0 $black-10;
+
+      &--xs {
+        @include fs-e-small;
+        @include badge-directive-size-and-position($badge-size-xs, 145%, 3.125rem, $bw-sm);
+      }
+
+      &--sm {
+        @include fs-c2-regular;
+        @include badge-directive-size-and-position($badge-size-sm, 122%, 4.375rem, $bw-md);
+      }
+
+      &--md {
+        @include fs-c2-heavy;
+        @include badge-directive-size-and-position($badge-size-md, 140%, 4.375rem, $bw-md);
+      }
+
+      &--lg {
+        @include fs-c1-heavy;
+        @include badge-directive-size-and-position($badge-size-lg, 155%, 5.3125rem, $bw-lg);
+      }
+
+      &--disabled {
+        background-color: $border-neutral-primary;
+      }
+
+      &--center-y,
+      &--center-x {
+        transform: translate(-50%, -50%);
+      }
+
+      &.#{$badge-prefix}--center-y.#{$badge-prefix}--center-x {
+        left: 50%;
+        top: 50%;
+      }
+    }
+  }
+}
+
+@mixin badge-directive-size-and-position($size, $line-height, $max-width, $border-width) {
+  height: $size;
+  line-height: $line-height !important;
+  min-width: $size;
+  max-width: $max-width;
+  border-width: $border-width;
+
+  $badge-offset: -(math.div($border-width, 2));
+
+  &.#{$badge-prefix}--top {
+    &:not(.#{$badge-prefix}--center-x) {
+      top: $badge-offset;
+    }
+
+    &.#{$badge-prefix}--center-x {
+      top: 0;
+      left: 50%;
+    }
+  }
+
+  &.#{$badge-prefix}--bottom {
+    &:not(.#{$badge-prefix}--center-x) {
+      bottom: $badge-offset;
+    }
+
+    &.#{$badge-prefix}--center-x {
+      left: 50%;
+    }
+  }
+
+  &.#{$badge-prefix}--start {
+    &:not(.#{$badge-prefix}--center-y) {
+      left: $badge-offset;
+    }
+
+    &.#{$badge-prefix}--center-y {
+      top: 50%;
+    }
+  }
+
+  &.#{$badge-prefix}--end {
+    &:not(.#{$badge-prefix}--center-y) {
+      right: $badge-offset;
+    }
+
+    &.#{$badge-prefix}--center-y {
+      top: 50%;
+      left: 100%;
+    }
+  }
+}

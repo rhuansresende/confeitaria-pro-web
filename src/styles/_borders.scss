@@ -1,0 +1,57 @@
+@use "./base" as *;
+@use "./variables" as *;
+
+//border-widths
+$border-widths: (
+  "sm": $bw-sm,
+  "md": $bw-md,
+  "lg": $bw-lg,
+  "xl": $bw-xl,
+  "2xl": $bw-2xl,
+  "3xl": $bw-3xl
+);
+
+.#{$class} {
+  @each $border-name, $border-width in $border-widths {
+    .#{$prefix}bw-#{$border-name} {
+      border-width: $border-width !important;
+    }
+  }
+}
+
+//border-radius
+$border-radius: (
+  "3xs": $br-3xs,
+  "2xs": $br-2xs,
+  "xs": $br-xs,
+  "sm": $br-sm,
+  "md": $br-md,
+  "lg": $br-lg,
+  "xl": $br-xl,
+  "2xl": $br-2xl,
+  "3xl": $br-3xl,
+  "4xl": $br-4xl
+);
+
+.#{$class} {
+  @each $border-name, $border-radius in $border-radius {
+    .#{$prefix}br-#{$border-name} {
+      border-radius: $border-radius !important;
+    }
+  }
+}
+
+//border-styles
+$border-styles: (
+  "solid": $bs-solid,
+  "dashed": $bs-dashed,
+  "dotted": $bs-dotted
+);
+
+.#{$class} {
+  @each $border-style-name, $border-style in $border-styles {
+    .#{$prefix}bs-#{$border-style-name} {
+      border-style: $border-style !important;
+    }
+  }
+}

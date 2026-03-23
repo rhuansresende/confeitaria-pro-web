@@ -1,0 +1,65 @@
+<!--
+<ng-container *ngIf="renderTemplate">
+  <article
+    fxLayout="column"
+    fxLayoutAlign="space-between stretch"
+    class="ex-input-text ex-gap-sm"
+    [exAccessibilityRole]="exRole.input"
+    [exAccessibilityByAriaLabel]="exAriaLabel ?? exLabel">
+    <ex-label
+      *ngIf="exLabel"
+      [exFor]="exId"
+      [exRequired]="required"
+      [exLabel]="exLabel"
+      [exHint]="exHint"
+      [exCaption]="exCaption"
+      [exDisabled]="disabled">
+    </ex-label>
+    <section
+      class="ex-input-text__container ex-p-sm"
+      fxLayout="row"
+      fxLayoutAlign="start center"
+      [class.ex-input-text__container&#45;&#45;disabled]="disabled"
+      [class.ex-input-text__container&#45;&#45;error]="showErrorsContainer"
+      [class.ex-bw-lg]="showErrorsContainer">
+      <ex-icon
+        *ngIf="exIconConfig && exIconAlign === iconAlign.left"
+        [exIconConfig]="exIconConfig"
+        class="ex-input-text__container__icon-left ex-me-xs">
+      </ex-icon>
+      <span
+        *ngIf="exFixedInfo && exFixedInfoAlign === fixedInfoAlign.left"
+        class="ex-me-xs ex-fs-c1-heavy"
+        [class.ex-ms-xs]="exIconConfig && exIconAlign === iconAlign.left">
+        {{ exFixedInfo }}
+      </span>
+      <input
+        class="ex-input-text__container__input expresso"
+        type="text"
+        [id]="exId"
+        [placeholder]="exPlaceholder"
+        [formControl]="ngControl.control"
+        [mask]="exMask ? exMask : ''"
+        [dropSpecialCharacters]="!exUseMaskedValue"
+        [validation]="exMaskValidation"
+        [exInputUppercase]="exUppercaseValue"
+        [class.ex-input-text__container__input&#45;&#45;disabled]="disabled">
+      <span
+        *ngIf="exFixedInfo && exFixedInfoAlign === fixedInfoAlign.right"
+        class="ex-ms-xs ex-fs-c1-heavy"
+        [class.ex-me-xs]="exIconConfig && exIconAlign === iconAlign.right">
+        {{ exFixedInfo }}
+      </span>
+      <ex-icon
+        *ngIf="exIconConfig && exIconAlign === iconAlign.right"
+        [exIconConfig]="exIconConfig"
+        class="ex-input-text__container__icon-right ex-ms-xs">
+      </ex-icon>
+    </section>
+    <ex-validation-messages
+      [exShowMessages]="showErrorsContainer"
+      [exMessages]="errors">
+    </ex-validation-messages>
+  </article>
+</ng-container>
+-->

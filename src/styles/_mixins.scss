@@ -1,0 +1,32 @@
+@use "sass:list";
+
+@use "./mixins-typography";
+@use "./mixins-skeleton";
+@use "./mixins-badge";
+@use "./mixins-mat-calendar";
+@use "./mixins-input";
+@use "./mixins-chat-markdown-to-html";
+
+//transition
+@mixin transition($properties...) {
+  $props: ();
+
+  @if list.length($properties) > 0 {
+    @each $prop in $properties {
+      $props: list.append($props, unquote($prop), comma);
+    }
+  } @else {
+    $props: list.append($props, all, comma);
+  }
+
+  transition-property: $props !important;
+  transition-duration: $transition-duration !important;
+  transition-timing-function: $transition-timing-function !important;
+  transition-delay: $transition-delay !important;
+}
+
+//text no-wrap
+@mixin text-no-wrap {
+  white-space: nowrap;
+  overflow: hidden;
+}

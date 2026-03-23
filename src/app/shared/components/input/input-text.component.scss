@@ -1,0 +1,6 @@
+@import "../../styles/ex-variables";
+@import "../../styles/ex-mixins";
+
+$ex-input-text-prefix: #{$ex-prefix}input-text;
+
+@include ex-input($ex-input-text-prefix);
